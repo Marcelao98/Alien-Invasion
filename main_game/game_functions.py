@@ -16,7 +16,22 @@ def check_keyup_events(event,ship):
         ship.moving_right = False
     elif event.key == pygame.K_LEFT:
         ship.moving_left = False
+
+
+def check_events(ship):
+    #Respond to keypresses and mouse events
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            sys.exit()
+        elif event.type == pygame.KEYDOWN:
+            check_keydown_events(event,ship)
+        elif event.type == pygame.KEYUP:
+            check_keyup_events(event,ship)  
             
+              
+
+
+
 
 
 
