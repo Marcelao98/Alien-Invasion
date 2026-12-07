@@ -16,7 +16,8 @@ class Rocket():
 
         #Store a decimal value for the rocket's center.
 
-        self.center = float(self.rect.centerx)
+        self.center_x = float(self.rect.centerx)
+        self.center_y = float(self.rect.centery)
 
         #Movement Flag
         self.moving_right = False
@@ -28,12 +29,20 @@ class Rocket():
         #Update the rocket's position based on the movemnt flag,
         #Update the rocket's center value, not the rect.
         if self.moving_right and self.rect.right < self.screen_rect.right:
-            self.center+= self.ai_settings.rocket_speed_factor
+            self.center_x+= self.ai_settings.rocket_speed_factor  
         if self.moving_left and self.rect.left > 0:
-            self.center-= self.ai_settings.rocket_speed_factor
+            self.center_x-= self.ai_settings.rocket_speed_factor
+        if self.moving_up and self.rect.top > 0:
+            self.center_y-= self.ai_settings.rocket_speed_factor
+        if self.moving_down and self.rect.bottom < self.screen_rect.bottom:
+            self.center_y+= self.ai_settings.rocket_speed_factor
+
+
+
 
         # Update rect object from self.center.
-        self.rect.centerx = self.center
+        self.rect.centerx = self.center_x
+        self.rect.centery = self.center_y
 
             
 

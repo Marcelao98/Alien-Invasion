@@ -21,9 +21,9 @@ def check_keyup_events(event,rocket):
     elif event.key == pygame.K_LEFT:
         rocket.moving_left = False
     elif event.key == pygame.K_UP:
-        rocket.moving_up = True
+        rocket.moving_up = False
     elif event.key == pygame.K_DOWN:
-        rocket.moving_down = True        
+        rocket.moving_down = False        
 
 
 def check_events(rocket):
