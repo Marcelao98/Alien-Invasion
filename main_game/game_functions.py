@@ -76,20 +76,34 @@ def update_bullets(bullets):
             bullets.remove(bullet)
 
 
-def create_fleet(ai_settings, screen, aliens):
+def get_number_aliens_x(ai_settings, alien_width):
+    #Determine the number of alinsthat fit ina row;
+    available_space_x = ai_settings.screen_width -2*alien_width
+    number_aliens_x = int(available_space_x /(2 * alien_width))
+    return number_aliens_x
+
+
+def create_alien(ai_settings, screen, aliens,alien_number):
     #Create a full fleet of aliens.
     #Create an alien and find the number of aliens in a row
     #Spacing between each alien is equal to one alien widht.
 
     alien = Alien(ai_settings, screen)
     alien_width = alien.rect.width
-    available_space_x = ai_settings.screen_width -2*alien_width
-    number_aliens_x = int(available_space_x /(2 * alien_width))
+    alien.x = alien_width +2*alien_width*alien_number
+    alien.rect.x = alien.x
+    aliens.add(alien)
 
-    #Create the first row of alins.
+def create_fleet(ai_settings,screen,aliens):
+    #Create a full fleet of aliens
+    #Create an alien and find the number of aliens in arow
+    alien = Alien(ai_settings, screen)
+    number_aliens_x = get_number_aliens_x(ai_settings, alien.rect.width)
+
+    #Create the first row of aleins
     for alien_number in range(number_aliens_x):
-        #Create an alien and place it in the row.
-        alien = Alien(ai_settings, screen)
-        alien.x = alien_width +2*alien_width*alien_number
-        alien.rect.x = alien.x
-        aliens.add(alien)
+        create_alien(ai_settings, screen, aliens, alien_number)
+
+    
+
+   
