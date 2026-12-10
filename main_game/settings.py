@@ -5,10 +5,17 @@ class Settings():
         # Screen settings
         self.screen_width = 1200
         self.screen_height = 800
-        #self.bg_color = (230,230,230)
-        #Now this is just a variation for exercise one of the book, where they ask to make the screen blue :D
-        self.bg_color = (0,0,250)
+        self.bg_color = (230,230,230)
 
-        # Rocket settings
-        self.rocket_speed_factor = 1.5
+        # Ship settings
+        self.ship_speed_factor = 1.5
+
+        # Bullet settings
+        self.bullet_speed_factor = 1
+        self.bullet_width = 3
+        self.bullet_height = 15
+        self.bullet_color = 60,60,60
+        self.bullets_allowed = 3
+        
+        
         
