@@ -82,6 +82,12 @@ def get_number_aliens_x(ai_settings, alien_width):
     number_aliens_x = int(available_space_x /(2 * alien_width))
     return number_aliens_x
 
+def get_number_rows(ai_settings, ship_height, alien_height):
+    #Determine the number of rows of alinsthatfit on the screen
+    available_space_y = (ai_settings.screen_height -
+                         (3 * alien_height) - ship_height)
+    number_rows = int(available_space_y) 
+
 
 def create_alien(ai_settings, screen, aliens,alien_number):
     #Create a full fleet of aliens.
@@ -94,6 +100,7 @@ def create_alien(ai_settings, screen, aliens,alien_number):
     alien.rect.x = alien.x
     aliens.add(alien)
 
+
 def create_fleet(ai_settings,screen,aliens):
     #Create a full fleet of aliens
     #Create an alien and find the number of aliens in arow
@@ -104,6 +111,27 @@ def create_fleet(ai_settings,screen,aliens):
     for alien_number in range(number_aliens_x):
         create_alien(ai_settings, screen, aliens, alien_number)
 
-    
+def check_fleet_edges(ai_settings, aliens):
+    #Respond appropriately if any alinshave reached an edge.
+    for alien in aliens.sprites():
+        if alien.check_edges():
+            change_fleet_direction(ai_settings, aliens)
+            break
+
+def change_fleet_direction(ai_settings, aliens):
+    # Drop the entire fleet and change the flt's direction
+    for alien in alien.sprites():
+        if alien.check_edges():
+            change_fleet_direction(ai_settings, aliens)
+            break
+
+
+def update_aliens(ai_settings,aliens):
+    #Check if the fleet is at an edge, and then update the positions of all aliens in the fleet
+    check_fleet_edges(ai_settings, aliens)
+    aliens.update()
+
+
+
 
    
