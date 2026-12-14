@@ -4,6 +4,9 @@ import pygame
 
 from settings import Settings
 from game_stats import GameStats
+from scoreboard import Scoreboard
+
+from button import Button
 from ship import Ship
 from alien import Alien
 import game_functions as gf
@@ -18,8 +21,16 @@ def run_game():
     screen = pygame.display.set_mode(
         (ai_settings.screen_width, ai_settings.screen_height))
     pygame.display.set_caption("Alien Invasion")
+    # Make the Play button.
+    play_button = Button(ai_settings, screen, "Play")
+
     # Create an instance to store game statistics.
     stats = GameStats(ai_settings)
+
+    #reate an isntance to store game statistics and create a scoreboard.
+    sb = Scoreboard(ai_settings, screen, stats)
+
+    
 
     # Make a ship
     ship = Ship(ai_settings, screen)
@@ -36,12 +47,12 @@ def run_game():
 
     while True:
  
-        gf.check_events(ai_settings,screen, ship, bullets)
+        gf.check_events(ai_settings,screen,stats, play_button, ship, aliens, bullets)
         if stats.game_active:
             ship.update()
-            gf.update_bullets(ai_settings, screen, ship,aliens, bullets)
+            gf.update_bullets(ai_settings, screen,stats,sb, ship,aliens, bullets)
             gf.update_aliens(ai_settings,stats, screen, ship, aliens,bullets)
-        gf.update_screen(ai_settings, screen, ship,aliens, bullets)
+        gf.update_screen(ai_settings, screen,stats,sb, ship,aliens, bullets, play_button)
         
             
         
